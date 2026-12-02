@@ -25,11 +25,18 @@ def depolarizing_param(error: float, n_qubits: int) -> float:
 def scaled_noise_model(backend, scale: float) -> NoiseModel:
     """Depolarizing gate errors and readout errors from the backend, times scale"""
 
-    # TASK 10 in the member guide. Start from an empty NoiseModel. Give every sx, x
-    # and cz gate in backend.target a depolarizing error built from
-    # depolarizing_param(scale * its error), and every qubit a readout error of
-    # scale times its measure error, capped at 0.5. Then return the model
-    raise NotImplementedError("Task 10 in the member guide")
+    noise = NoiseModel()
+    for name in ["sx", "x", "cz"]:
+        for qubits, props in backend.target[name].items():
+            if props is None or props.error == 0:
+                continue
+            n = len(qubits)
+            p = depolarizing_param(scale * props.error, n)
+            noise.add_quantum_error(depolarizing_error(p, n), name, qubits)
+    for qubits, props in backend.target["measure"].items():
+        p = min(scale * props.error, 0.5)
+        noise.add_readout_error(ReadoutError([[1 - p, p], [p, 1 - p]]), qubits)
+    return noise
 
 
 def sample_noisy(isa, backend, scale: float, n_shots: int, seed: int):
