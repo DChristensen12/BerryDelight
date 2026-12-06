@@ -1,10 +1,19 @@
+<h1 align="center">
+  <img src="assets/COBWEB_Logo_Transparent.png" width="450" alt="COBWEB">
+</h1>
+
 <p align="center">
-  <img src="assets/COBWEB_Logo_Transparent.png" width="300" alt="COBWEB logo">
+  <b>C</b>hoosing <b>O</b>ccupations: <b>B</b>enchmarking <b>W</b>ith <b>E</b>lectrons and <b>B</b>osons
 </p>
 
-# COBWEB
-
-**C**hoosing **O**ccupations: **B**enchmarking **W**ith **E**lectrons and **B**osons
+<p align="center">
+  <a href="https://github.com/DChristensen12/COBWEB/actions/workflows/tests.yml"><img src="https://github.com/DChristensen12/COBWEB/actions/workflows/tests.yml/badge.svg" alt="Tests"></a>
+  <img src="https://img.shields.io/badge/python-3.12-3776AB?logo=python&logoColor=white" alt="Python 3.12">
+  <a href="https://www.ibm.com/quantum/qiskit"><img src="https://img.shields.io/badge/Qiskit-6929C4?logo=qiskit&logoColor=white" alt="Qiskit"></a>
+  <a href="https://github.com/Qiskit/qiskit-aer"><img src="https://img.shields.io/badge/Qiskit_Aer-6929C4?logo=qiskit&logoColor=white" alt="Qiskit Aer"></a>
+  <a href="https://pyscf.org/"><img src="https://img.shields.io/badge/PySCF-2E7D9A" alt="PySCF"></a>
+  <a href="https://github.com/qiskit-community/ffsim"><img src="https://img.shields.io/badge/ffsim-4C8C5A" alt="ffsim"></a>
+</p>
 
 COBWEB is a selected configuration interaction (CI) code for measuring how accurate selected CI is when its configurations are sampled from a quantum computer. It compares two methods for selecting which configurations to keep, second-order perturbation theory and sampling from a prepared quantum state, at the same subspace sizes, on both electronic (fermionic) and vibrational (bosonic) Hamiltonians. One selection engine runs on both, so a comparison made on electrons can be repeated on molecular vibrations without changing any code. Every chosen system is small enough to diagonalize exactly, and every error is measured against the exact answer.
 
