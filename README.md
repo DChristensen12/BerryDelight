@@ -1,9 +1,5 @@
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/DChristensen12/COBWEB/main/assets/COBWEB_Logo_Transparent.png">
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/DChristensen12/COBWEB/main/assets/COBWEB_Logo.jpeg">
-    <img src="https://raw.githubusercontent.com/DChristensen12/COBWEB/main/assets/COBWEB_Logo.jpeg" width="300" alt="COBWEB logo">
-  </picture>
+  <img src="assets/COBWEB_Logo_Transparent.png" width="300" alt="COBWEB logo">
 </p>
 
 # COBWEB
