@@ -1,3 +1,11 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/COBWEB_Logo_Transparent.png">
+    <source media="(prefers-color-scheme: light)" srcset="assets/COBWEB_Logo.jpeg">
+    <img src="assets/COBWEB_Logo.jpeg" width="300" alt="COBWEB logo">
+  </picture>
+</p>
+
 # COBWEB
 
 **C**hoosing **O**ccupations: **B**enchmarking **W**ith **E**lectrons and **B**osons
@@ -90,7 +98,7 @@ So far we have run the comparison on every system above. Perturbation theory gav
 # Thank you to all of those who contributed!
 
 <a href="https://github.com/DChristensen12/COBWEB/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=DChristensen12/COBWEB&max=100&columns=10&anon=1" width="31%" alt="Contributors" />
+  <img src="https://contrib.rocks/image?repo=DChristensen12/COBWEB&max=100&columns=10&anon=1&v=2" width="31%" alt="Contributors" />
 </a>
 
 And a special thank you to our advisor, Wendy Billings, for all of her mentorship and kindness!
