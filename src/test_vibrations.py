@@ -1,4 +1,5 @@
 from math import comb
+from types import SimpleNamespace
 import numpy as np
 import pytest
 from pyscf import gto
@@ -66,8 +67,12 @@ def test_water_harmonic_matches_pyscf():
 
     mol = equilibrium("water")
     mf = run_scf(mol)
+    # A second Hessian run differs by CPHF noise that can pass 1e-6 cm-1 on other
+    # machines, so normal_modes gets the same Hessian as the reference
+    hess = mf.Hessian().kernel()
+    mf.Hessian = lambda: SimpleNamespace(kernel=lambda: hess)
     omega, modes, _ = normal_modes(mol, mf)
-    ref = thermo.harmonic_analysis(mol, mf.Hessian().kernel())["freq_wavenumber"].real
+    ref = thermo.harmonic_analysis(mol, hess)["freq_wavenumber"].real
     assert np.allclose(omega * HARTREE_TO_CM, ref, rtol=0, atol=1e-6)
     assert np.allclose(modes @ modes.T, np.eye(len(omega)))
 
