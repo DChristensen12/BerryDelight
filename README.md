@@ -99,6 +99,14 @@ Each tutorial covers one stage of the project, in the order it was built, and bu
 
 We ran the comparison on every system above. LUCJ circuit sampling never gave a smaller energy error than perturbation theory on any of the four molecules. On formic acid, sampling from the exact state gave a smaller error at 2 of 18 sizes on the fundamentals and at none of 18 on the zero-point energy. The Morse modes were the only system on which sampling was more accurate at most sizes (11 of 15). No circuit has been run on quantum hardware yet. Tutorial 7 has the full analysis and lists the next steps: optimized circuit parameters, configuration recovery, a run on ibm_kingston, a circuit for vibrations and larger systems.
 
+## Paper and poster
+
+The [paper](documents/COBWEB_paper.pdf) has the full methods and results, and the [poster](documents/QCC_Poster.pdf) gives a one-page summary.
+
+<a href="documents/QCC_Poster.pdf">
+  <img src="assets/QCC_Poster.png" width="100%" alt="COBWEB poster" />
+</a>
+
 
 # Thank you to all of those who contributed!
 
