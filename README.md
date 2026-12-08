@@ -106,4 +106,6 @@ We ran the comparison on every system above. LUCJ circuit sampling never gave a 
   <img src="https://contrib.rocks/image?repo=DChristensen12/COBWEB&max=100&columns=10&anon=1&v=2" width="34%" alt="Contributors" />
 </a>
 
+COBWEB is a project of Quantum Computing at Berkeley (QC@B). Thank you to the Challenge Institute for Quantum Computation (CIQC) and the Associated Students of the University of California (ASUC) for sponsoring us!
+
 And a special thank you to our advisor, Wendy Billings, for all of her mentorship and kindness!
