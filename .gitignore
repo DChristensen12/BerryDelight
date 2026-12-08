@@ -3,7 +3,3 @@ __pycache__/
 .ipynb_checkpoints/
 .pytest_cache/
 .server_logs/
-
-
-#Files that we'd want to keep for a short time without accidentally committing it
-temp/ 
