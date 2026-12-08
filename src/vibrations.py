@@ -14,7 +14,7 @@ AMU_TO_ME = nist.AMU2AU
 ANGSTROM_TO_BOHR = 1 / nist.BOHR
 METHOD = dict(xc="b3lyp", basis="6-31+g(d,p)")
 
-# Starting geometries in angstrom, the optimizer takes them the rest of the way
+# Starting geometries in angstrom, which geomeTRIC then optimizes
 VIBRATIONS = {
     "water": "O 0 0 0.117; H 0 0.757 -0.467; H 0 -0.757 -0.467",
     # Trans conformer, with the hydroxyl hydrogen on the carbonyl side
@@ -23,7 +23,8 @@ VIBRATIONS = {
 
 # VCI basis size per molecule. Formic acid stops at 4 because its quartic force
 # field has a hole: the torsion couples so strongly to the O-H stretch that the
-# potential turns negative at q of about 2.5, where DFT is still 1700 cm-1 uphill.
+# potential turns negative at q of about 2.5, where B3LYP is still about 6600 cm-1
+# above the minimum.
 # Bigger bases reach into it, and the fundamentals stop converging
 MAX_QUANTA = {"water": 6, "formic_acid": 4}
 
@@ -74,7 +75,15 @@ def normal_modes(mol, mf):
     mass = mol.atom_mass_list(isotope_avg=True)
     modes = result["norm_mode"] * np.sqrt(mass)[None, :, None]
     omega = result["freq_au"].real / np.sqrt(AMU_TO_ME)
-    return omega, modes.reshape(len(omega), -1), mass
+    modes = modes.reshape(len(omega), -1)
+
+    # Each mode can come back with either sign from one Hessian to the next, which
+    # flips its cubic constants. We make its first entry above 0.6 of the largest
+    # positive, so a scan along a mode matches a force field from another run.
+    # Mirror-image atoms tie for the largest, so the largest alone is not enough
+    first = np.argmax(np.abs(modes) > 0.6 * np.abs(modes).max(1, keepdims=True), 1)
+    modes = modes * np.sign(modes[np.arange(len(omega)), first])[:, None]
+    return omega, modes, mass
 
 
 def hessian_in_modes(mol, coords, modes, omega, mass):
@@ -181,7 +190,7 @@ def vci_hamiltonian(omega, phi3, phi4, max_quanta: int):
 
 
 def fundamentals(E: np.ndarray, C: np.ndarray, labels: np.ndarray) -> np.ndarray:
-    """Fundamental of each mode, from the state that looks most like one quantum in it"""
+    """Fundamental of each mode, from the state with the largest weight on one quantum in it"""
 
     freq = []
     for i in range(labels.shape[1]):

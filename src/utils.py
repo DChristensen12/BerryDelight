@@ -109,7 +109,7 @@ def fundamental_rows(labels: np.ndarray) -> np.ndarray:
 
 
 def target_states(C: np.ndarray, rows) -> np.ndarray:
-    """Eigenstate that looks most like each row, with the ground state for the first"""
+    """Eigenstate with the largest weight on each row, with the ground state for the first"""
     return np.array([0] + [int(np.argmax(C[row, 1:] ** 2)) + 1 for row in rows[1:]])
 
 
@@ -148,8 +148,8 @@ def epstein_nesbet_targets(
     H: np.ndarray, seeds: list[int], n_keep: int, batch: int = 8
 ) -> np.ndarray:
     """Grow one space for several states at once, each configuration scored by its best target"""
-    # The multi-state version of epstein_nesbet_order. Each seed picks out one target,
-    # the eigenstate that looks most like it, and seeds stay at the front of keep
+    # The multi-state version of epstein_nesbet_order. Each seed defines one target,
+    # the eigenstate with the largest weight on it, and seeds stay at the front of keep
     assert n_keep <= len(H), "cannot keep more configurations than exist"
     keep = list(seeds)
     diag = np.diag(H)
@@ -172,17 +172,13 @@ def epstein_nesbet_targets(
 
 
 def sample_targets_order(states: np.ndarray, n_shots: int, rng: np.random.Generator):
-    l = len(states.T)
-    shotnum = int(n_shots/l)  # shots per state
-    totaldraws = []  # collects the results for each state
-    for i in range(l):
-      # does the shots for each state
-      weights = np.abs(states[:,i]) ** 2 / np.sum(np.abs(states[:,i]) ** 2)  # circuit states are complex
-      draws = rng.choice(len(weights), size=shotnum, p=weights)
-      totaldraws.append(draws)
-    alldraws = np.concatenate(totaldraws)  # combines the results into a single array
+    """Split the shots evenly over several states, pool what came back, most frequent first"""
 
-    # organizes the results together
-    found, counts = np.unique(alldraws, return_counts=True)
+    n_states = states.shape[1]  # states is configurations x targets
+    draws = []
+    for i in range(n_states):
+        weights = np.abs(states[:, i]) ** 2 / np.sum(np.abs(states[:, i]) ** 2)
+        draws.append(rng.choice(len(weights), size=n_shots // n_states, p=weights))
+    found, counts = np.unique(np.concatenate(draws), return_counts=True)
     order = np.argsort(counts, kind="stable")[::-1]
     return found[order], counts[order]

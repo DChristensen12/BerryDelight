@@ -77,7 +77,7 @@ def main(
     print(f"{molecule} on {backend}: {2 * norb} qubits, opposite-spin pairs {pairs_ab}")
     print(f"Transpiled circuit has {n_2q} two-qubit gates and a depth of {isa.depth()}")
 
-    # Anything but the fake backend spends QPU minutes, so it waits for --submit
+    # Any backend but the fake one uses QPU time, so nothing is sent without --submit
     if job_id:
         job = QiskitRuntimeService().job(job_id)
     elif backend.startswith("fake_") or submit:

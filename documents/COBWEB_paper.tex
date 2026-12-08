@@ -1,0 +1,614 @@
+\documentclass[10pt,twocolumn]{article}
+
+\usepackage[letterpaper,top=0.8in,bottom=0.85in,left=0.62in,right=0.62in,columnsep=0.28in,headsep=0.2in,footskip=0.35in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath}
+\usepackage{newtxtext,newtxmath}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{float}
+\usepackage[font=footnotesize,labelfont=bf,labelsep=period,justification=justified,singlelinecheck=false,skip=4pt]{caption}
+\usepackage[super,sort&compress,comma]{natbib}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{balance}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue!50!black]{hyperref}
+
+\makeatletter
+\renewcommand\normalsize{\@setfontsize\normalsize{9}{11}%
+  \abovedisplayskip 6\p@ \@plus2\p@ \@minus3\p@
+  \abovedisplayshortskip \z@ \@plus2\p@
+  \belowdisplayshortskip 3\p@ \@plus2\p@
+  \belowdisplayskip \abovedisplayskip}
+\renewcommand\small{\@setfontsize\small{8.5}{10}}
+\renewcommand\footnotesize{\@setfontsize\footnotesize{7.5}{9}}
+\renewcommand\scriptsize{\@setfontsize\scriptsize{6.5}{7.5}}
+\makeatother
+\normalsize
+
+\graphicspath{{../figures/paper/}}
+
+% Published ACS layout: square-bulleted capitalized sans section heads, numbered
+% sans subsections, small references with parenthesized numbers
+\newcommand{\acssquare}{\rule{0.55em}{0.55em}\hspace{0.45em}}
+\titleformat{\section}{\normalfont\sffamily\bfseries\normalsize}{\acssquare\thesection.}{0.35em}{\MakeUppercase}
+\titleformat{name=\section,numberless}{\normalfont\sffamily\bfseries\normalsize}{}{0pt}{\acssquare\MakeUppercase}
+\titlespacing*{\section}{0pt}{10pt plus 2pt minus 2pt}{4pt plus 1pt}
+\titleformat{\subsection}{\normalfont\sffamily\bfseries\normalsize}{\thesubsection.}{0.35em}{}
+\titlespacing*{\subsection}{0pt}{7pt plus 2pt minus 1pt}{3pt plus 1pt}
+\titleformat{\paragraph}[runin]{\normalfont\sffamily\bfseries\small}{}{0pt}{}[.]
+\titlespacing*{\paragraph}{0pt}{4pt}{0.5em}
+
+\setlength{\parindent}{1em}
+\setlength{\parskip}{0pt}
+\renewcommand{\refname}{References}
+\renewcommand{\bibnumfmt}[1]{(#1)}
+\renewcommand{\bibfont}{\footnotesize}
+\setlength{\bibsep}{1.5pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 2pt}
+\setlength{\dbltextfloatsep}{10pt plus 2pt minus 2pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily Perturbative and sample-based configuration selection}
+\fancyfoot[C]{\footnotesize\sffamily\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\footnotesize\sffamily\thepage}\renewcommand{\headrulewidth}{0pt}}
+
+\newcommand{\wn}{\ensuremath{\mathrm{cm}^{-1}}}
+\newcommand{\mHa}{\ensuremath{\mathrm{mHa}}}
+\newcommand{\Eh}{\ensuremath{E_\mathrm{h}}}
+\newcommand{\ang}{\text{\AA}}
+\newcommand{\Hfour}{H$_4$}
+\newcommand{\Hsix}{H$_6$}
+\newcommand{\water}{H$_2$O}
+\newcommand{\nn}{\ensuremath{n_{99}}}
+\newcommand{\doilink}[2]{\href{https://doi.org/#1}{\color{black}#2}}
+
+\hypersetup{pdftitle={Sample-Based Configuration Selection Rarely Beats Perturbation Theory for Molecular Electronic and Vibrational Structure},pdfauthor={Daniel Boupha Christensen, Utsav Lal, Aodhfionn Bryan Downs, Mark Agib, Christopher Chen, Tanya Mercado, Wendy Billings}}
+
+\setcounter{dbltopnumber}{3}
+\renewcommand{\dbltopfraction}{0.85}
+\renewcommand{\textfraction}{0.1}
+
+\begin{document}
+
+\twocolumn[{%
+\begin{flushleft}
+{\sffamily\bfseries\fontsize{19}{23}\selectfont Sample-Based Configuration Selection Rarely Beats Perturbation Theory for Molecular Electronic and Vibrational Structure\par}
+\vspace{9pt}
+{\sffamily\normalsize Daniel Boupha Christensen, Utsav Lal, Aodhfionn Bryan Downs, Mark Agib, Christopher Chen, Tanya Mercado, and Wendy Billings\par}
+\vspace{4pt}
+{\footnotesize\itshape Quantum Computational Chemistry Subgroup, Quantum Computing at Berkeley (QC@B), University of California, Berkeley, Berkeley, California 94720, United States\par}
+\end{flushleft}
+\vspace{2pt}
+\noindent\rule{\textwidth}{0.6pt}\par\vspace{3pt}
+\noindent{\normalsize\textsf{\textbf{ABSTRACT:}} Selected configuration interaction (CI) approximates a ground state in a subspace of configurations, so its accuracy depends on which configurations are kept. Quantum-selected CI obtains them by measuring a state prepared on a quantum computer, and its limitations have been documented for electronic structure. Here, we test whether these limitations carry over to molecular vibrations. Because electronic and vibrational configurations are both occupation-number states, one selection code runs on both. We compared Epstein--Nesbet perturbative selection with sampling from the exact ground state and from local unitary cluster Jastrow circuits with coupled cluster parameters, at equal subspace sizes and against exact diagonalization, on two model systems, four molecules and the vibrational Hamiltonians of water and \textit{trans}-formic acid. Circuit sampling did not give a lower error than perturbation theory at any subspace size on the four molecules and stalled at 25 configurations or fewer, whereas perturbation theory reached chemical accuracy with at most 123. On formic acid, sampling the exact ground state gave a lower zero-point energy error at none of 18 subspace sizes. Sampling had the lower error at most sizes only on a coupled Morse model. In Qiskit Aer simulations with device-derived noise, the configurations that noise added lowered the energy far less than the same number selected by perturbation theory.\par}
+\vspace{4pt}
+\noindent\rule{\textwidth}{0.6pt}\par
+\vspace{12pt}
+}]
+\thispagestyle{plain}
+
+\section{Introduction}
+
+The exact, or full, configuration interaction (CI) ground state of a molecular Hamiltonian is a linear combination of every configuration the system allows. For electrons a configuration is a Slater determinant, and for molecular vibrations it is a product of single-mode states with a given number of quanta in each mode. In both cases the number of configurations grows combinatorially with the size of the system, so exact diagonalization is limited to small molecules and small basis sets. Selected CI addresses this by diagonalizing the Hamiltonian in a subset of configurations. The CIPSI scheme of Huron, Malrieu and Rancurel grows this subset iteratively by second-order perturbative importance,\cite{Huron1973} and it remains the template for modern variants such as heat-bath CI\cite{Holmes2016} and adaptive sampling CI.\cite{Tubman2016} The same problem appears in vibrational structure theory, where vibrational self-consistent field (VSCF)\cite{Bowman1978} and vibrational CI (VCI) built on a potential expanded in normal coordinates\cite{Carter1998,Christiansen2007} face the same combinatorial growth. Selected VCI schemes keep a subset of vibrational configurations selected by perturbative, iterative or adaptive criteria.\cite{Rauhut2007,Scribano2008,Garnier2016}
+
+Quantum computers have been proposed as an alternative source of configurations.\cite{McArdle2020,Bauer2020} In quantum-selected CI (QSCI),\cite{Kanno2026} also called sample-based quantum diagonalization (SQD),\cite{RobledoMoreno2025} a state is prepared on a quantum processor and measured repeatedly. Each measurement, or shot, returns one configuration with probability equal to its weight in the prepared state, and the Hamiltonian is then diagonalized classically in the subspace of configurations returned. Variants of this approach construct the input state adaptively\cite{Nakagawa2024} or extend it to excited states.\cite{Barison2025} State preparation in these studies commonly uses the local unitary cluster Jastrow (LUCJ) ansatz,\cite{Motta2023} which builds on Jastrow-type decompositions for low-depth circuits\cite{Matsuzawa2020} and can be parametrized directly from coupled cluster singles and doubles (CCSD) amplitudes.\cite{Purvis1982}
+
+The limitations of this approach are documented for electronic structure. Reinholdt and co-workers showed for N$_2$ and the [2Fe--2S] cluster that sampling repeatedly returns configurations that have already been seen, which slows the discovery of new determinants, especially when sampling from an approximate ansatz. Where discovery was not limiting, the resulting CI expansions were less compact than those from classical selection heuristics.\cite{Reinholdt2025} Vaquero-Sabater and co-workers found that noiseless LUCJ sampling of N$_2$ produces compact and biased configuration spaces, that noise produces additional configurations, and that noise combined with configuration recovery lowers the energy.\cite{VaqueroSabater2026} More broadly, Lee and co-workers examined whether quantum computers offer an exponential improvement over classical heuristics for ground-state energy estimation and concluded that evidence for this across chemical space has yet to be found.\cite{Lee2023}
+
+Quantum algorithms for vibrational structure have been proposed in several forms,\cite{McArdle2019,Sawaya2020,Ollitrault2020} and sample-based methods have only recently been applied to vibrations. ViBra combines VSCF with full, selected and symmetry-adapted VCI from a quartic force field, uses Epstein--Nesbet screening for selected VCI, and accepts configurations sampled on a quantum computer as a seed space.\cite{Ligorio2026} Mostame and co-workers applied SQD with configuration recovery to the vibrational structure of C$_2$H$_2$ and C$_4$H$_2$, with vibrational LUCJ and SqDRIFT state preparation.\cite{Mostame2026} To our knowledge, perturbative selection and sampling have not been compared at matched subspace size against an exact reference on vibrational Hamiltonians, so it is not known whether the limitations found for electrons also apply to vibrations.
+
+Here, we present COBWEB (Choosing Occupations: Benchmarking With Electrons and Bosons), a selected CI code built to make this comparison. Electronic determinants and vibrational product states are both occupation-number states, fermionic in one case and bosonic in the other. Once a Hamiltonian is written as a matrix with one occupation label per row, the selection step does not depend on the particle type, so one selection engine runs on both. We compared Epstein--Nesbet perturbative selection with sampling from the exact ground state and from LUCJ circuits with CCSD parameters, on two model systems, four molecular electronic Hamiltonians and two molecular vibrational Hamiltonians. Every method keeps the same number of configurations, and every error is measured against exact diagonalization. On the vibrational side, we also compared the predicted infrared (IR) fundamentals of \textit{trans}-formic acid with measured gas-phase band positions.\cite{Nejad2021}
+
+The study is a benchmark of selection quality at equal subspace size on systems small enough to solve exactly. The established components, namely QSCI, LUCJ circuits, Epstein--Nesbet selection, and VSCF and VCI, are taken from the literature. Our contributions are one implementation of configuration selection for both particle types and the extension of the comparison to vibrational structure.
+
+\section{Methods}
+
+\subsection{Overview of the Comparison}
+
+Selected CI keeps a subset of configurations, and the accuracy of the result depends on which subset is kept. We compared the subsets produced by two selection methods at the same subspace size: Epstein--Nesbet perturbation theory, and sampling from a prepared quantum state. The comparison ran on electronic (fermionic) and vibrational (bosonic) Hamiltonians with the same code, because both reduce to a Hamiltonian matrix and one occupation label per row. Every system is small enough to diagonalize exactly, so every error is measured against the exact answer in the same basis. All quantum circuits were simulated classically, and none was run on quantum hardware.
+
+\subsection{Systems}
+
+Table~\ref{tab:systems} lists the eight systems. The two model systems are inexpensive and their parameters are easy to control. Among the molecules, LiH and \water{} lie close to a single Hartree--Fock determinant (Hartree--Fock weight 0.974 in both), whereas the stretched hydrogen chains spread their weight over many determinants (Hartree--Fock weight 0.804 for \Hfour{} and 0.637 for \Hsix{}), so the set covers both regimes. Formic acid was included because its gas-phase IR spectrum provides an experimental observable for the vibrational side.
+
+\begin{table*}[t]
+\centering
+\caption{Systems used in the comparison. Qubit counts refer to the Jordan--Wigner encoding of the LUCJ circuits, which were built for the molecular electronic Hamiltonians only. QFF, quartic force field.}
+\label{tab:systems}
+\footnotesize
+\begin{tabular}{llllr}
+\toprule
+System & Particles & Construction & Qubits & Configurations \\
+\midrule
+Hubbard chain & electrons (model) & 6 sites, 3\,+\,3 electrons, open chain, $U = 8t$ & & 400 \\
+Coupled Morse modes & vibrations (model) & 3 modes, 8 levels each & & 512 \\
+Stretched \Hfour{} & electrons & 6-31G, linear, 1.5~\ang{} spacing & 16 & 784 \\
+LiH & electrons & STO-3G, $R = 1.6$~\ang{} & 12 & 225 \\
+\water{} & electrons & STO-3G & 14 & 441 \\
+Stretched \Hsix{} & electrons & STO-3G, linear, 1.5~\ang{} spacing & 12 & 400 \\
+\water{} & vibrations & B3LYP/6-31+G(d,p) QFF, 3 modes, $\le 6$ quanta & & 84 \\
+\textit{trans}-HCOOH & vibrations & B3LYP/6-31+G(d,p) QFF, 9 modes, $\le 4$ quanta & & 715 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{Electronic Hamiltonians}
+
+For each molecule we ran restricted Hartree--Fock in PySCF\cite{Sun2020} and computed the one- and two-electron integrals over every molecular orbital, with no frozen core and no active space. We used the STO-3G\cite{Hehre1969} basis for LiH, \water{} and \Hsix{}, and the 6-31G\cite{Ditchfield1971,Hehre1972} basis for \Hfour{}. The full CI Hamiltonian in the determinant basis, including the core energy, was built with PySCF's \texttt{direct\_spin1.pspace} routine over all determinants. Each determinant is labeled by its $\alpha$ and $\beta$ occupation bit strings. The geometries were, in \ang{}: \water{}, O at $(0, 0, 0)$ and H at $(\pm 0.757, 0.586, 0)$; LiH, a bond length of 1.6; \Hfour{} and \Hsix{}, linear chains with 1.5 spacing. The orbital spaces were 8 spatial orbitals with 2\,+\,2 electrons (\Hfour{}), 6 with 2\,+\,2 (LiH), 7 with 5\,+\,5 (\water{}) and 6 with 3\,+\,3 (\Hsix{}). As a check, the lowest eigenvalue of each matrix agrees with PySCF's Davidson full CI solver, run on a separate code path, to within $2.4 \times 10^{-11}$~\Eh{}.
+
+\subsection{Vibrational Hamiltonians}
+
+Quartic force fields were computed in PySCF at the B3LYP\cite{Becke1993,Lee1988,Stephens1994}/6-31+G(d,p)\cite{Ditchfield1971,Hehre1972,Hariharan1973,Clark1983} level, with DFT integration grid level 4 and an SCF convergence threshold of $10^{-11}$~\Eh{}. Geometries were optimized with geomeTRIC,\cite{Wang2016} and a harmonic analysis confirmed that each optimized structure has no imaginary frequencies. The starting structure of formic acid was the \textit{trans} conformer. The force field consists of the harmonic frequencies $\omega_i$, all cubic force constants $\phi_{ijk}$ and the semi-diagonal quartic force constants of the form $\phi_{ijkk}$. The anharmonic constants were obtained by central finite differences of analytic Hessians along the dimensionless normal coordinates $q_i$, with a step of 0.025~\ang{}~amu$^{1/2}$ following Barone.\cite{Barone2005} Cubic constants come from first differences and quartic constants from second differences of the Hessian, and constants obtained from more than one displacement were averaged. The vibrational Hamiltonian, in \wn{}, is
+\begin{equation}
+\begin{split}
+\hat{H} ={}& \sum_i \frac{\omega_i}{2}\left(\hat{p}_i^2 + \hat{q}_i^2\right) + \frac{1}{6}\sum_{ijk}\phi_{ijk}\,\hat{q}_i\hat{q}_j\hat{q}_k\\
+&+ \frac{1}{24}\sum_{ijkl}\phi_{ijkl}\,\hat{q}_i\hat{q}_j\hat{q}_k\hat{q}_l,
+\end{split}
+\label{eq:qff}
+\end{equation}
+where only quartic constants with at least one repeated index ($\phi_{ijkk}$ and its permutations) are nonzero. We wrote $\hat{H}$ in a basis of harmonic oscillator product states $|n_1 n_2 \cdots n_M\rangle$ with at most $n_\mathrm{max}$ quanta in total, $\sum_i n_i \le n_\mathrm{max}$, which is VCI. We used $n_\mathrm{max} = 6$ for water (84 states) and $n_\mathrm{max} = 4$ for formic acid (715 states). Matrix elements of powers of $\hat{q}_i$ were computed in a single-mode basis that extends four levels beyond the highest level kept, so that truncation does not affect the elements retained.
+
+The fundamental of mode $i$ is the energy of the eigenstate with the largest weight on the one-quantum state in that mode, minus the ground-state energy. For comparison with experiment we used measured gas-phase fundamentals. For water these are 1595, 3657 and 3756~\wn{}, as tabulated by Shimanouchi.\cite{Shimanouchi1972} For formic acid we used Table~I of Nejad and Sibert,\cite{Nejad2021} because the Shimanouchi compilation as reproduced in the NIST Chemistry WebBook\cite{NISTWebBook} lists an O--H bend assignment (1229~\wn{}) that later work revised. Predicted and measured fundamentals were paired in ascending order.
+
+The formic acid basis is not converged in its size. In the plane spanned by the torsion and the O--H stretch, the quartic force field turns negative at a distance of about 2.5 in dimensionless normal coordinates, although it stays positive along either mode alone. At that point the B3LYP energy is about 6600~\wn{} above the minimum. States with more quanta extend further into this region, and the fundamentals move by up to 142~\wn{} from 3 to 4 quanta and by up to 157~\wn{} from 4 to 5 quanta. We therefore capped the basis at 4 quanta. The 4-quanta matrix is exact for its basis, which is all that the selection comparison requires, but its fundamentals are not converged with respect to basis size.
+
+\subsection{Model Systems}
+
+The Hubbard model\cite{Hubbard1963} is an open chain of 6 sites with nearest-neighbor hopping,
+\begin{equation}
+\begin{split}
+\hat{H} ={}& -t\sum_{i=1}^{5}\sum_{\sigma}\left(\hat{c}^\dagger_{i\sigma}\hat{c}_{i+1,\sigma} + \mathrm{h.c.}\right)\\
+&+ U\sum_{i=1}^{6}\hat{n}_{i\uparrow}\hat{n}_{i\downarrow},
+\end{split}
+\end{equation}
+with $t = 1$, $U = 8t$, and 3 electrons of each spin, which gives 400 configurations. Energies are in units of $t$.
+
+The vibrational model consists of three Morse oscillators,\cite{Morse1929} $V(x) = D\,(1 - e^{-a x})^2$, with $D = 0.17$~\Eh{}, mass 918~$m_\mathrm{e}$ and $a = 1.03\,(1 + 0.35\,m)$~$a_0^{-1}$ for modes $m = 0, 1, 2$ (1.03, 1.39 and 1.75~$a_0^{-1}$), so that the three modes have different frequencies. Each oscillator was solved on a 300-point sinc discrete variable representation (DVR) grid\cite{Colbert1992} from $-1.2$ to 4.5~$a_0$, and its lowest 8 levels were kept. The modes are coupled pairwise by $\lambda\, x_i^2 x_j^2$ with $\lambda = 20$~\Eh{}~$a_0^{-4}$, and the resulting $8^3 = 512$-state product-basis Hamiltonian was converted to \wn{}. As a check, the 8 grid levels of the first mode agree with the analytic Morse levels to within $10^{-14}$~\Eh{}.
+
+\subsection{Configuration Selection}
+
+Each selection method returns an ordering of configurations, and the subspace $S_k$ of size $k$ consists of its first $k$ entries. The subspace energy $E(S_k)$ is the lowest eigenvalue of the Hamiltonian restricted to the rows and columns in $S_k$. We considered four orderings.
+
+\textit{Exact weight.} Configurations are ranked by $|c_i|^2$ in the exact ground state. This ordering requires the answer, so it serves as a reference and not as a selection method.
+
+\textit{Epstein--Nesbet perturbation theory.} The subspace grows from one reference configuration $R$, the configuration with the lowest diagonal element, with ties broken in favor of the most negative second-order energy $\sum_{D \ne R} H_{DR}^2 / (H_{RR} - H_{DD})$. For the molecules the reference is the Hartree--Fock determinant, and for the vibrational systems it is the state with no quanta. At each iteration the Hamiltonian is diagonalized in the current subspace, giving the energy $E$ and state $|\Psi\rangle$, and every configuration $D$ outside the subspace is scored by
+\begin{equation}
+\varepsilon_D = \frac{|\langle D|\hat{H}|\Psi\rangle|^2}{|E - H_{DD}|},
+\label{eq:en}
+\end{equation}
+which is the magnitude of the Epstein--Nesbet\cite{Epstein1926,Nesbet1955} second-order energy contribution used in CIPSI.\cite{Huron1973} The 8 highest-scoring configurations are added, and the procedure repeats. The growth is deterministic, so one run to the full space gives every prefix.
+
+\textit{Best-case sampling.} We drew 20,000 configurations classically, with NumPy, from the distribution $p_i = |c_i|^2$ of the exact ground state, and ordered the distinct configurations returned from most to least frequent. This is what a noiseless circuit that prepares the exact state would return.
+
+\textit{Circuit sampling.} For the four molecules, the same procedure was applied to the LUCJ state vectors described below, for the square and heavy-hex layouts.
+
+Each sampling method was repeated 20 times per system. Errors were evaluated at 40 subspace sizes spaced logarithmically from 1 to the full dimension, rounded down to integers and deduplicated, which gave 28 to 34 distinct sizes per system.
+
+For the vibrational fundamentals, both methods target the ground state and every one-quantum state at once (10 states for formic acid and 4 for water). Perturbation theory grows one subspace from the corresponding 10 or 4 seed configurations. At each iteration, the target states are the subspace eigenstates with the largest weight on each seed, each configuration is scored by Eq.~\ref{eq:en} for every target, and its score is the largest of these. Sampling splits the 20,000 shots evenly over the same exact eigenstates (2,000 per state for formic acid and 5,000 for water), pools the configurations returned and orders them by total count. Subspace fundamentals are defined only once every one-quantum configuration is in the subspace.
+
+\subsection{Quantum Circuits}
+
+The circuits use the spin-balanced LUCJ ansatz\cite{Motta2023} with $L = 2$ layers, built with ffsim,\cite{ffsim}
+\begin{equation}
+\begin{gathered}
+|\Psi_\mathrm{LUCJ}\rangle = \hat{U}_\mathrm{f}\prod_{\mu=1}^{L}\hat{U}_\mu\, e^{i\hat{J}_\mu}\,\hat{U}_\mu^\dagger\,|\Phi_\mathrm{HF}\rangle,\\
+\hat{J}_\mu = \frac{1}{2}\sum_{pq,\sigma\tau} J^{(\sigma\tau)}_{\mu,pq}\,\hat{n}_{p\sigma}\hat{n}_{q\tau},
+\end{gathered}
+\end{equation}
+where each $\hat{U}_\mu$ is an orbital rotation, $\hat{U}_\mathrm{f}$ is a final orbital rotation, and $|\Phi_\mathrm{HF}\rangle$ is the Hartree--Fock state under the Jordan--Wigner mapping.\cite{Jordan1928} The parameters were taken directly from the PySCF CCSD $t_1$ and $t_2$ amplitudes through a double factorization of $t_2$ truncated to $L$ terms (ffsim's \texttt{UCJOpSpinBalanced.from\_t\_amplitudes}), with no variational optimization.
+
+The locality constraint keeps only the Jastrow pairs whose qubits are connected. In both layouts, same-spin pairs $(p, p+1)$ between neighboring orbitals are kept. Opposite-spin pairs $(p, p)$ are kept at every orbital for a square lattice and at every fourth orbital ($p = 0, 4, \ldots$) for the heavy-hex lattice\cite{Chamberland2020} of IBM Heron processors. The square layout therefore keeps 8, 6, 7 and 6 opposite-spin pairs for \Hfour{}, LiH, \water{} and \Hsix{}, and the heavy-hex layout keeps 2 for each. The circuits use 16, 12, 14 and 12 qubits, respectively. Noiseless state vectors were computed exactly with ffsim. As a check, the energy of each state evaluated with our matrix agrees with the energy from ffsim's own Hamiltonian to within $10^{-8}$~\Eh{}.
+
+To separate the effect of the circuit structure from that of the CCSD parameters, we also computed, for each molecule, the CCSD energy and the energy of the UCJ operator with every orbital pair and every term of the double factorization (16 to 24 layers), using the same amplitudes.
+
+\subsection{Simulated Device Noise}
+
+All noisy results come from classical simulations in Qiskit Aer\cite{QiskitAer} with noise derived from FakeKingston, a stored snapshot of the error rates of the IBM ibm\_kingston Heron processor that is distributed with qiskit-ibm-runtime for use with Qiskit.\cite{JavadiAbhari2024} The heavy-hex circuits were transpiled for FakeKingston with ffsim's LUCJ pass manager at optimization level 3. No transpiler seed was set.
+
+\textit{Full device noise model.} The heavy-hex circuits for LiH and \water{} were run once each for 1,000 shots with Qiskit's \texttt{SamplerV2} on FakeKingston. The transpiled circuits contained 164 two-qubit gates at a depth of 148 (LiH) and 214 two-qubit gates at a depth of 199 (\water{}).
+
+\textit{Noise sweep.} We built a simplified noise model from FakeKingston's reported error rates. Each \texttt{sx}, \texttt{x} and \texttt{cz} gate is followed by a depolarizing channel with parameter $\lambda = s\,\epsilon\, d/(d-1)$, capped at 1, where $\epsilon$ is the reported gate error, $d = 2^n$ for an $n$-qubit gate, and $s$ is a common scale factor. With this choice the average gate infidelity equals $s\,\epsilon$. Each qubit also has a symmetric readout error with flip probability $\min(s\,\epsilon_\mathrm{meas}, 0.5)$. The model contains no thermal relaxation, idle errors or crosstalk. We ran the heavy-hex circuits for LiH, \water{} and \Hsix{} at $s = 0$, 0.5, 1, 2 and 4, with 3 runs of 2,000 shots at each scale, simulated in Qiskit Aer. The sweep transpiled each circuit again, and the gate counts of these transpiled circuits were not stored.
+
+\textit{Post-selection.} A shot whose $\alpha$ or $\beta$ string has the wrong number of electrons does not correspond to a row of the Hamiltonian, so it was discarded. No other error mitigation and no configuration recovery were applied. The remaining configurations, ordered from most to least frequent, define the subspace.
+
+\subsection{Error Metrics and Analysis}
+
+The energy error at size $k$ is $E(S_k) - E_0$, where $E_0$ is the exact ground-state energy. We report it in millihartree (\mHa{}) for the molecules, in \wn{} for the vibrational systems and in units of $t$ for the Hubbard chain. We use 1.6~\mHa{} (chemical accuracy) and 1~\wn{} as reference thresholds. For the vibrational fundamentals, the error at size $k$ is the largest absolute deviation over all modes between the subspace fundamentals and those of the full matrix. For sampling we report the median over the 20 runs. Each sampling curve stops at the largest size that every run reached, since a run cannot keep more configurations than its shots returned. The head-to-head count is the number of subspace sizes at which the median sampling error is lower than the perturbation theory error, out of the sizes sampling reached. Differences smaller than $10^{-9}$ in the energy unit of the system occur when two orderings keep the same configurations, and these were counted as ties. The number of configurations perturbation theory needs to reach a threshold was found by bisection over its ordering.
+
+The quality of a circuit state is measured by the fraction of the correlation energy it recovers,
+\begin{equation}
+f_\mathrm{corr} = \frac{E_\mathrm{circuit} - E_\mathrm{HF}}{E_\mathrm{FCI} - E_\mathrm{HF}},
+\end{equation}
+which is negative when the circuit energy lies above Hartree--Fock. The spread of a state is measured by \nn{}, the number of configurations that hold 99\% of its weight. For the noise sweep we report the fraction of usable shots, the number of distinct configurations, the error of the subspace formed by all configurations returned, and the error of perturbation theory with the same number of configurations (the median count). Agreement with experiment is measured by the mean absolute deviation of the VCI and harmonic frequencies from the measured fundamentals.
+
+To compare ranking by weight with ranking by energy, we used the exact contribution of each configuration $D$ to the correlation energy, $e_D = H_{RD}\,c_D/c_R$, which follows from the row of $\hat{H}\mathbf{c} = E_0\mathbf{c}$ belonging to the reference, $E_0 - H_{RR} = \sum_{D \ne R} e_D$. For the \nn{} configurations with the largest weight after the reference, we report the ratio of their summed contribution to the most negative sum that any \nn{} configurations could give, and the range of their diagonal gaps $H_{DD} - H_{RR}$.
+
+\subsection{Software and Reproducibility}
+
+All calculations used Python 3.12.10, NumPy 2.4.3,\cite{Harris2020} SciPy 1.17.1,\cite{Virtanen2020} Matplotlib 3.10.8,\cite{Hunter2007} PySCF 2.14.0,\cite{Sun2020} geomeTRIC 1.1.1,\cite{Wang2016} ffsim 0.0.85,\cite{ffsim} Qiskit 2.6.2,\cite{JavadiAbhari2024} Qiskit Aer 0.18.2\cite{QiskitAer} and qiskit-ibm-runtime 0.52.1. The repository's \texttt{requirements.txt} does not pin versions, so we list them here. The comparison sampling uses one NumPy random generator seeded with 0 per system, which is used in turn for best-case sampling, both circuits and the fundamentals. The noise sweep seeds the simulator with 0, 1 and 2 for its three runs. No seed was set for the 1,000-shot FakeKingston runs or for the transpiler, so those runs cannot be reproduced bit for bit. PySCF's multithreaded Hartree--Fock can return orbitals with different signs from one run to the next, which changes the sign convention of the circuit states. The circuit stage checks its energy against ffsim's, and the repository's instructions are to rerun the molecular and circuit stages with \texttt{OMP\_NUM\_THREADS=1} if this check fails. The test suite of 42 tests, which includes each molecular matrix against PySCF's full CI solver, VCI against a grid calculation and the harmonic frequencies against PySCF, passes with these versions.
+
+\section{Results}
+
+\subsection{Model Systems}
+
+The two model systems behave very differently from each other. The exact ground state of the Hubbard chain is the most spread out of any system studied, with 103 configurations holding 99\% of its weight and a largest single weight of 0.163. Best-case sampling had the lower error at 2 of 27 subspace sizes and stalled at 159 configurations with an error of 0.030~$t$, while perturbation theory reached an error of $10^{-3}\,t$ with 256 configurations. The Morse model is concentrated, with 10 configurations holding 99\% of its weight and a largest weight of 0.866. On this system best-case sampling had the lower error at 11 of 15 sizes. It stalled at 28 configurations with an error of 93.3~\wn{}, whereas perturbation theory reached 1~\wn{} with 273 configurations. The Morse model is the only system on which sampling had the lower error at most sizes.
+
+\subsection{Electronic Structure of Four Molecules}
+
+Figure~\ref{fig:electrons} and Table~\ref{tab:electrons} compare the four orderings on the molecular electronic Hamiltonians. Perturbation theory reached chemical accuracy with 84 of 784 configurations for \Hfour{}, 6 of 225 for LiH, 21 of 441 for \water{} and 123 of 400 for \Hsix{}. Neither circuit, with CCSD parameters and no optimization, gave a lower error than perturbation theory at any subspace size on any of the four molecules. Both circuits stalled at 25 configurations or fewer. On the stretched chains they stalled far above chemical accuracy, at 67.5 (square) and 76.6~\mHa{} (heavy-hex) on \Hfour{} and at 156.3 and 193.4~\mHa{} on \Hsix{}.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{electrons.pdf}
+\caption{Energy error against the number of configurations kept for the four molecular electronic Hamiltonians. Black circles, Epstein--Nesbet perturbation theory; dotted gray line, exact-weight reference; teal squares, best-case sampling (classical draws from the exact ground state); orange and purple squares, sampling of the square and heavy-hex LUCJ circuits with CCSD parameters and no optimization. Purple triangles show a single 1,000-shot run of the heavy-hex circuit simulated in Qiskit Aer with the FakeKingston noise model (LiH and \water{} only). Sampling curves are medians of 20 runs of 20,000 shots and stop at the largest size every run reached. The dashed line marks 1.6~\mHa{}.}
+\label{fig:electrons}
+\end{figure*}
+
+\begin{table*}[t]
+\centering
+\caption{Electronic comparison. $w_\mathrm{HF}$, Hartree--Fock weight in the exact ground state; \nn{}, configurations holding 99\% of the exact weight; $k_\mathrm{PT}$, configurations perturbation theory needs to reach 1.6~\mHa{}. For each sampler, the size at which the median run stalls, the error there, and the number of sizes at which its median error is below that of perturbation theory, out of the sizes it reached. Circuits use CCSD parameters with no optimization.}
+\label{tab:electrons}
+\footnotesize
+\begin{tabular}{lrrrrrrrrrrrrr}
+\toprule
+ & & & & & \multicolumn{3}{c}{Best-case sampling} & \multicolumn{3}{c}{Square circuit} & \multicolumn{3}{c}{Heavy-hex circuit} \\
+\cmidrule(lr){6-8}\cmidrule(lr){9-11}\cmidrule(lr){12-14}
+Molecule & $N$ & $w_\mathrm{HF}$ & \nn{} & $k_\mathrm{PT}$ & stall & \mHa{} & lower & stall & \mHa{} & lower & stall & \mHa{} & lower \\
+\midrule
+Stretched \Hfour{} & 784 & 0.804 & 27 & 84 & 71 & 4.1 & 5/20 & 25 & 67.5 & 0/14 & 25 & 76.6 & 0/14 \\
+LiH & 225 & 0.974 & 3 & 6 & 9 & 0.2 & 1/8 & 6 & 2.1 & 0/6 & 8 & 2.1 & 0/7 \\
+\water{} & 441 & 0.974 & 8 & 21 & 26 & 0.7 & 1/15 & 10 & 27.8 & 0/9 & 8 & 34.7 & 0/8 \\
+Stretched \Hsix{} & 400 & 0.637 & 71 & 123 & 117 & 2.7 & 5/25 & 15 & 156.3 & 0/12 & 15 & 193.4 & 0/12 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+Best-case sampling came closer to perturbation theory but had the lower error at only a minority of sizes. It had the lower error at 5 of 20 sizes on \Hfour{} and 5 of 25 on \Hsix{}, the two molecules with the least weight on Hartree--Fock, and at 1 size each on LiH and \water{}. It reached chemical accuracy before stalling on LiH and \water{}, but not on \Hfour{} (4.1~\mHa{} at 71 configurations) or \Hsix{} (2.7~\mHa{} at 117 configurations).
+
+The two runs with the full FakeKingston noise model kept 61.6\% (LiH) and 56.2\% (\water{}) of their shots after post-selection and returned 19 and 31 distinct configurations, more than the noiseless heavy-hex circuit returned from 20,000 shots (on average 8.4 and 9.6). Their final errors were 5.73~\mHa{} (LiH) and 31.61~\mHa{} (\water{}), and neither had a lower error than perturbation theory at any of the sizes it reached (0 of 13 for LiH and 0 of 16 for \water{}). In the LiH run, eight of the ten most frequent configurations after the reference were single excitations of the Hartree--Fock determinant, which do not couple to it directly (Brillouin's theorem). The other two were double excitations. The first of these, the 8th configuration, has an exact weight of $5 \times 10^{-7}$, and the error stayed at the Hartree--Fock value of 20.46~\mHa{} through the first 10 configurations. It fell to 5.73~\mHa{} only when the 11th configuration, the second double excitation, was added. This configuration has an exact weight of 0.013, the largest after Hartree--Fock, and appeared twice in 1,000 shots.
+
+\subsection{Circuit States}
+
+Table~\ref{tab:circuits} characterizes the circuit states. The square circuit recovered between 3.9\% and 69.0\% of the correlation energy, and the heavy-hex circuit between $-7.1\%$ and 33.0\%, so its energy lies above Hartree--Fock on both stretched chains. With the same amplitudes, CCSD recovered between 99.8\% and 99.95\% on \Hfour{}, LiH and \water{}, and 101.7\% on \Hsix{}, where the non-variational CCSD energy lies below the exact energy. The UCJ operator with every orbital pair and every term of the factorization recovered 96.3\%, 99.9\%, 99.4\% and 88.6\%.
+
+\begin{table*}[t]
+\centering
+\caption{Circuit states. Fraction of the correlation energy recovered, $f_\mathrm{corr}$, by CCSD, by the UCJ operator with all orbital pairs and all factorization terms (``full UCJ'', number of layers in parentheses), and by the two-layer square and heavy-hex LUCJ circuits, all with the same CCSD amplitudes and no optimization. Right, Hartree--Fock weight $w_\mathrm{HF}$ and \nn{} of the exact state and of the circuit states. $E_\mathrm{corr}$ is the exact correlation energy.}
+\label{tab:circuits}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrrrrrrrrrr}
+\toprule
+ & & \multicolumn{4}{c}{$f_\mathrm{corr}$ (\%)} & \multicolumn{4}{c}{$w_\mathrm{HF}$} & \multicolumn{3}{c}{\nn{}} \\
+\cmidrule(lr){3-6}\cmidrule(lr){7-10}\cmidrule(lr){11-13}
+Molecule & $E_\mathrm{corr}$ (\mHa{}) & CCSD & full UCJ & square & heavy-hex & exact & full UCJ & square & heavy-hex & exact & square & heavy-hex \\
+\midrule
+Stretched \Hfour{} & $-110.7$ & 99.95 & 96.3 (24) & 6.5 & $-7.1$ & 0.804 & 0.798 & 0.960 & 0.974 & 27 & 4 & 5 \\
+LiH & $-20.5$ & 99.95 & 99.9 (16) & 69.0 & 33.0 & 0.974 & 0.974 & 0.991 & 0.993 & 3 & 1 & 1 \\
+\water{} & $-49.5$ & 99.8 & 99.4 (20) & 35.0 & 14.8 & 0.974 & 0.974 & 0.995 & 0.997 & 8 & 1 & 1 \\
+Stretched \Hsix{} & $-245.4$ & 101.7 & 88.6 (18) & 3.9 & $-3.6$ & 0.637 & 0.618 & 0.943 & 0.962 & 71 & 4 & 5 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+The two-layer local circuits place more weight on Hartree--Fock than the exact state does. On \Hsix{}, the exact state has a Hartree--Fock weight of 0.637 and holds 99\% of its weight in 71 configurations, whereas the square circuit has a Hartree--Fock weight of 0.943 and holds 99\% of its weight in 4. The full UCJ operator reproduces the exact Hartree--Fock weight closely on every molecule (0.618 to 0.974). As a result, 20,000 shots of the circuits returned on average 7 to 33 distinct configurations, against 11 to 136 for best-case sampling.
+
+\subsection{Vibrational Structure of Water and Formic Acid}
+
+On the vibrational ground states, the results follow the molecules more closely than the Morse model (Figure~\ref{fig:formic}). The water ground state is concentrated, with 2 configurations holding 99\% of its weight. Best-case sampling had the lower zero-point energy error at 2 of 7 sizes, the two methods gave the same error at the other 5, and sampling stalled at 7 configurations with an error of 2.87~\wn{}, while perturbation theory reached 1~\wn{} with 11 configurations. For the water fundamentals, best-case sampling did not have a lower error at any of the 15 sizes it reached, and the two methods gave the same error at the 4 smallest. It stalled at 26 configurations with a worst-fundamental error of 12.0~\wn{}. Perturbation theory reached 1~\wn{} on every fundamental at 42 of the 84 configurations, the first evaluated size below that threshold.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{formic_acid.pdf}
+\caption{Formic acid (9 modes, 715 configurations). Left, zero-point energy error against the number of configurations kept. Middle, largest error over the 9 fundamentals against the number of configurations kept, defined once every one-quantum configuration is in the subspace. Black circles, perturbation theory; teal squares, best-case sampling (classical draws from the exact states; median of 20 runs of 20,000 shots). The dashed lines mark 1~\wn{}. Right, predicted minus measured fundamental for the harmonic frequencies (open circles) and the 4-quanta VCI fundamentals (filled circles), paired with the measured bands of Nejad and Sibert\cite{Nejad2021} in ascending order.}
+\label{fig:formic}
+\end{figure*}
+
+On formic acid, best-case sampling did not have a lower zero-point energy error at any size (0 of 18). It stalled at 48 configurations with an error of 9.3~\wn{}, whereas perturbation theory reached 1~\wn{} with 129 of the 715 configurations. The fundamentals required larger subspaces for both methods. Perturbation theory brought every fundamental within 10~\wn{} at 112 configurations and within 1~\wn{} at 510 configurations (the first evaluated sizes below each threshold). Its worst-fundamental error does not decrease monotonically, because each fundamental is a difference of two subspace energies and can move in either direction as the subspace grows. Best-case sampling of the ten target states stalled at 185 configurations with a worst-fundamental error of 20.0~\wn{} and had the lower error at 2 of 18 sizes.
+
+Table~\ref{tab:fundamentals} compares the formic acid fundamentals with experiment. The harmonic frequencies deviate from the measured fundamentals by 53~\wn{} on average, and the 4-quanta VCI fundamentals by 14~\wn{}. Every band up to 1379~\wn{} lies within 11.0~\wn{} of experiment, and the largest deviations are in the three highest bands ($+32$, $+36$ and $-23$~\wn{}). For water, the mean absolute deviation is 115~\wn{} for the harmonic frequencies and 35~\wn{} for VCI (VCI fundamentals of 1528, 3673 and 3777~\wn{}). The formic acid values change considerably with basis size (Table~\ref{tab:fundamentals}), so the 14~\wn{} agreement applies to the 4-quanta matrix and not to the converged limit.
+
+\begin{table*}[t]
+\centering
+\caption{Fundamentals of \textit{trans}-formic acid (\wn{}), sorted in ascending order and paired with the measured gas-phase values of Nejad and Sibert.\cite{Nejad2021} VCI columns give the fundamentals from bases with at most 3, 4 and 5 quanta in total (220, 715 and 2002 configurations); the selection comparison uses the 4-quanta matrix. MAD, mean absolute deviation from experiment.}
+\label{tab:fundamentals}
+\footnotesize
+\begin{tabular}{rrrrrrr}
+\toprule
+Measured & Harmonic & VCI, 3 quanta & VCI, 4 quanta & VCI, 5 quanta & Harmonic $-$ measured & VCI (4) $-$ measured \\
+\midrule
+626.2 & 623.3 & 691 & 617.3 & 460 & $-3$ & $-9$ \\
+640.7 & 684.0 & 734 & 629.7 & 604 & $+43$ & $-11$ \\
+1033.5 & 1047.1 & 1099 & 1032.8 & 1017 & $+14$ & $-1$ \\
+1104.8 & 1135.0 & 1179 & 1108.8 & 1095 & $+30$ & $+4$ \\
+1306.2 & 1293.4 & 1319 & 1303.0 & 1257 & $-13$ & $-3$ \\
+1379.0 & 1401.4 & 1428 & 1387.6 & 1368 & $+22$ & $+9$ \\
+1776.8 & 1820.5 & 1864 & 1808.5 & 1786 & $+44$ & $+32$ \\
+2942.1 & 3089.2 & 3039 & 2977.8 & 2945 & $+147$ & $+36$ \\
+3570.5 & 3735.4 & 3689 & 3547.7 & 3587 & $+165$ & $-23$ \\
+\midrule
+MAD & & & & & 53 & 14 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{Simulated Device Noise}
+
+Figure~\ref{fig:noise} and Table~\ref{tab:noise} show the noise sweep, in which every run was simulated in Qiskit Aer with the scaled FakeKingston noise model. The fraction of usable shots fell steadily with noise. At FakeKingston's own error rates ($s = 1$) it was 64\% for LiH, 57\% for \water{} and 52\% for \Hsix{}, and at $s = 4$ it was 22\%, 18\% and 16\%. The full FakeKingston noise model gave 62\% and 56\% for LiH and \water{}, close to the scaled model at $s = 1$.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{noise_sweep.pdf}
+\caption{Heavy-hex LUCJ circuits (CCSD parameters, no optimization) simulated in Qiskit Aer with a depolarizing and readout noise model built from FakeKingston's error rates and multiplied by a common scale factor. Left, fraction of shots with the correct number of $\alpha$ and $\beta$ electrons; open diamonds show the single 1,000-shot runs with FakeKingston's full noise model. Middle, number of distinct configurations after post-selection. Right, solid lines, error of the subspace formed by every configuration returned; dashed lines, error of perturbation theory with the same number of configurations. Lines are medians of 3 runs of 2,000 shots, and shaded bands span the minimum to the maximum.}
+\label{fig:noise}
+\end{figure*}
+
+\begin{table*}[t]
+\centering
+\caption{Noise sweep (medians of 3 runs of 2,000 shots, simulated in Qiskit Aer). $s$, multiple of FakeKingston's error rates; usable, fraction of shots with the correct electron counts; $k$, distinct configurations returned; $\Delta E$, error of the subspace of all configurations returned; $\Delta E_\mathrm{PT}$, error of perturbation theory with $k$ configurations. Errors in \mHa{}.}
+\label{tab:noise}
+\footnotesize
+\begin{tabular}{r rrrr rrrr rrrr}
+\toprule
+ & \multicolumn{4}{c}{LiH} & \multicolumn{4}{c}{\water{}} & \multicolumn{4}{c}{Stretched \Hsix{}} \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}\cmidrule(lr){10-13}
+$s$ & usable & $k$ & $\Delta E$ & $\Delta E_\mathrm{PT}$ & usable & $k$ & $\Delta E$ & $\Delta E_\mathrm{PT}$ & usable & $k$ & $\Delta E$ & $\Delta E_\mathrm{PT}$ \\
+\midrule
+0 & 100\% & 6 & 3.77 & 1.12 & 100\% & 5 & 47.09 & 25.59 & 100\% & 11 & 195.73 & 96.95 \\
+0.5 & 80\% & 21 & 2.10 & 0.02 & 75\% & 30 & 31.13 & 0.26 & 72\% & 41 & 167.10 & 22.08 \\
+1 & 64\% & 38 & 1.25 & 0.00 & 57\% & 33 & 29.02 & 0.19 & 52\% & 60 & 157.38 & 12.10 \\
+2 & 43\% & 46 & 3.37 & 0.00 & 37\% & 65 & 17.96 & 0.00 & 33\% & 92 & 119.09 & 4.32 \\
+4 & 22\% & 67 & 1.40 & 0.00 & 18\% & 95 & 18.88 & 0.00 & 16\% & 134 & 99.21 & 0.94 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+Noise also increased the number of distinct configurations returned. On \Hsix{} it rose from 11 without noise to 134 at $s = 4$, and the error of the resulting subspace fell from 195.73 to 99.21~\mHa{}. On \water{} the error fell from 47.09 to 17.96~\mHa{} at $s = 2$. These configurations lowered the energy far less than the same number selected by perturbation theory. At $s = 1$, the noisy \Hsix{} configurations left an error of 157.38~\mHa{}, whereas perturbation theory with the same number reached 12.10~\mHa{}. For \water{} the corresponding values were 29.02 and 0.19~\mHa{}.
+
+\subsection{Conditions under Which Sampling Has the Lower Error}
+
+Sampling had the lower error at most sizes on one system, the Morse model. Table~\ref{tab:spread} and Figure~\ref{fig:spread} test whether the concentration of the exact state accounts for this. The spread of the exact state does not separate the systems. The Morse model and formic acid both hold 99\% of their weight in 10 configurations, yet best-case sampling had the lower error at 11 of 15 sizes on one and at 0 of 18 on the other. Among the molecules, the stretched chains are the most spread out and have the lower sampling error at a few sizes, while LiH and \water{} are the most concentrated and have it at almost none.
+
+\begin{table*}[t]
+\centering
+\caption{Concentration of the exact ground state and head-to-head counts against perturbation theory for the ground-state energy of every system. $w_\mathrm{max}$, largest single weight. Sampling counts are out of the sizes sampling reached, and exact-weight counts are out of every evaluated size below the full dimension.}
+\label{tab:spread}
+\footnotesize
+\begin{tabular}{llrrrr}
+\toprule
+ & & & & \multicolumn{2}{c}{Sizes with a lower error than perturbation theory} \\
+\cmidrule(lr){5-6}
+System & Particles & \nn{} & $w_\mathrm{max}$ & best-case sampling & exact weight \\
+\midrule
+Hubbard chain & electrons (model) & 103 & 0.163 & 2 of 27 & 2 of 32 \\
+Coupled Morse modes & vibrations (model) & 10 & 0.866 & 11 of 15 & 13 of 32 \\
+Stretched \Hfour{} & electrons & 27 & 0.804 & 5 of 20 & 6 of 33 \\
+LiH & electrons & 3 & 0.974 & 1 of 8 & 2 of 30 \\
+\water{} & electrons & 8 & 0.974 & 1 of 15 & 1 of 32 \\
+Stretched \Hsix{} & electrons & 71 & 0.637 & 5 of 25 & 7 of 32 \\
+\water{} & vibrations & 2 & 0.976 & 2 of 7 & 7 of 27 \\
+\textit{trans}-HCOOH & vibrations & 10 & 0.954 & 0 of 18 & 0 of 33 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{spread.pdf}
+\caption{Left, share of subspace sizes at which best-case sampling has a lower ground-state energy error than perturbation theory, against \nn{}, the number of configurations holding 99\% of the exact weight. Circles, electrons; squares, vibrations; open symbols, model systems. Right, ratio of the exact-weight error to the perturbation theory error against the number of configurations kept, for the Morse model and formic acid. Below the dashed line, ordering by exact weight gives the lower error.}
+\label{fig:spread}
+\end{figure*}
+
+Best-case sampling orders configurations by how often they are returned, which approaches the exact-weight order, so its error follows that of the exact-weight reference until it stalls. On every system, each size at which best-case sampling had the lower error is also a size at which the exact-weight order had a lower error than perturbation theory. The exact-weight order gave the lower error at 13 of 32 sizes on the Morse model, at 1 to 7 sizes on each of the other systems except formic acid, and at 0 of 33 on formic acid (Table~\ref{tab:spread} and the right panel of Figure~\ref{fig:spread}). The weight of a configuration and its contribution to the energy differ. To first order, a configuration with coupling $V$ to the reference and a diagonal gap $\Delta$ above it has a weight of about $V^2/\Delta^2$ but lowers the energy by about $V^2/\Delta$, the quantity in Eq.~\ref{eq:en}. Ranking by weight therefore places configurations with small gaps higher than their energy contribution warrants, and the two rankings diverge more as the gaps vary more. On the Morse model, the gaps of the 10 configurations with the largest weight after the reference range from 18,330 to 118,397~\wn{}, a factor of 6.5, and these 10 configurations hold 1.00 of the correlation energy that the best 10 could hold. On formic acid, the gaps range from 633 to 9,716~\wn{}, a factor of 15.3, and the 10 heaviest configurations hold 0.85 of the attainable correlation energy. The smallest of these gaps is comparable to the two lowest harmonic frequencies of formic acid (623 and 684~\wn{}).
+
+\section{Discussion}
+
+We compared perturbative and sample-based configuration selection at equal subspace size on electronic and vibrational Hamiltonians. LUCJ circuits with CCSD parameters did not give a lower error than perturbation theory at any size on the four molecules, and the two tied only at the smallest sizes. Sampling from the exact state, which represents a noiseless circuit that prepares the exact ground state, had the lower error at no more than 29\% of the sizes it reached on any molecule, electronic or vibrational (2 of 7, on the vibrational ground state of water). The Morse model was the only system on which sampling from the exact state had the lower error at most sizes.
+
+\subsection{Circuit Depth and Locality}
+
+The circuit errors come mainly from the structure of the circuits. With the same CCSD amplitudes, CCSD itself recovered at least 99.7\% of the correlation energy on \Hfour{}, LiH and \water{}, and the full UCJ operator recovered between 88.6\% and 99.9\% on all four molecules (Table~\ref{tab:circuits}). Truncating this operator to two layers and to the orbital pairs that are adjacent on the qubit lattice lowered the recovered fraction to 3.9--69.0\% on the square layout. The heavy-hex layout keeps only 2 opposite-spin pairs for each molecule and lowered it further, to energies above Hartree--Fock on both stretched chains. The truncated circuits also concentrate their weight on Hartree--Fock (Table~\ref{tab:circuits}), so most shots return the same determinant and few distinct configurations are returned. This accounts for the early stalls in Figure~\ref{fig:electrons}. The configurations that are returned are also not those that matter most for the energy. On \Hfour{} with 10 configurations, the median error was 74.0~\mHa{} for the square circuit and 81.3~\mHa{} for the heavy-hex circuit, against 28.8~\mHa{} for both best-case sampling and perturbation theory. These observations agree with the finding of Reinholdt and co-workers that sampling from an approximate ansatz is less efficient than sampling the exact state,\cite{Reinholdt2025} and with the compact and biased configuration spaces that Vaquero-Sabater and co-workers report for noiseless LUCJ sampling.\cite{VaqueroSabater2026}
+
+\subsection{Weight and Energy}
+
+Best-case sampling gives the lower error only where ordering by exact weight does, so the question of when sampling is accurate reduces to when weight tracks energy contribution. The Morse model and formic acid have the same \nn{}, so the concentration of the exact state alone does not determine the error. The two systems differ in how much the energy gaps of their heaviest configurations vary. Because a configuration's weight scales as $V^2/\Delta^2$ and its energy contribution as $V^2/\Delta$, ranking by weight overstates low-lying configurations whenever the gaps span a wide range, as they do in formic acid, which has low-frequency torsion and bending modes alongside high-frequency stretches. Perturbation theory ranks by $V^2/\Delta$ directly, which is why its error stays lower on formic acid. This explanation is consistent with the two systems we examined in detail, but we have not tested it beyond them. Reinholdt and co-workers found the related result that, where discovery of configurations is not limiting, sampled CI expansions are less compact than those from classical heuristics.\cite{Reinholdt2025}
+
+The stretched hydrogen chains are the molecules on which best-case sampling came closest to perturbation theory, with the lower error at 5 sizes each. Their exact states are the most spread out of the molecules, so more configurations are returned before sampling stalls. Even there, best-case sampling stalled above chemical accuracy, at 71 configurations for \Hfour{} and 117 for \Hsix{}, while perturbation theory reached it at 84 and 123.
+
+\subsection{Noise}
+
+In our simulations, noise increased the number of distinct configurations returned, which lowered the subspace energy, but the additional configurations contributed little to it. In the LiH run with the full FakeKingston model, most of the frequent configurations after Hartree--Fock were single excitations, which by Brillouin's theorem do not couple to the Hartree--Fock determinant, and the error did not fall until the double excitation with the largest exact weight was returned. At every nonzero noise level, perturbation theory with the same number of configurations gave an error lower than that of the noisy subspace by at least a factor of 7 on \Hsix{} and of 100 on \water{}. Vaquero-Sabater and co-workers found that noise combined with configuration recovery improves QSCI energies for N$_2$, and that recovery alone can construct accurate CI spaces.\cite{VaqueroSabater2026} We discarded shots with the wrong electron count and applied no recovery, so our noise results describe post-selected sampling only, in which 36\% to 48\% of shots were lost at FakeKingston's error rates.
+
+\subsection{Limitations}
+
+Every system is small enough to diagonalize exactly. This allows every error to be measured against the exact answer, but it leaves open how the comparison changes for larger systems, where an exact reference is no longer available. The circuit parameters were taken from CCSD without optimization, and the circuits had two layers, so circuits with optimized parameters or more layers could give lower errors. Optimizing the parameters, for example to bring the heavy-hex circuit below Hartree--Fock on the stretched chains, is a direct next step. Every noisy result is a Qiskit Aer simulation. The scaled model agrees with FakeKingston's full model on the fraction of usable shots, but neither is the device, and no circuit was run on ibm\_kingston or any other quantum processor. The code can submit the heavy-hex LiH circuit to ibm\_kingston, and a hardware run would test the simulated noise results directly. No configuration recovery was applied. Recovery repairs shots with the wrong electron count instead of discarding them and would retain more of each run.
+
+On the vibrational side, we sampled only the exact states, because no vibrational circuit was built. The vibrational sampling results are therefore the best case for sampling, and a vibrational circuit, such as the vibrational LUCJ circuit of Mostame and co-workers,\cite{Mostame2026} would allow the circuit comparison to be repeated there. The formic acid basis is capped at 4 quanta, and its fundamentals are exact for that basis but not converged in basis size. The force field uses rectilinear normal coordinates, which describe a large-amplitude motion such as the torsion poorly, and it includes only semi-diagonal quartic terms. A force field that remains bound along the torsion would allow the basis to grow beyond 4 quanta. Finally, the comparison measures selection quality at equal subspace size and does not account for the cost of preparing and measuring a state, the cost of perturbative selection, or how either scales with system size.
+
+\section{Conclusions}
+
+We compared Epstein--Nesbet perturbative selection with sample-based selection at equal subspace sizes on two model systems, four molecular electronic Hamiltonians and two molecular vibrational Hamiltonians, with the same selection code for fermionic and bosonic occupation-number states. LUCJ circuit sampling did not give a lower error than perturbation theory at any subspace size on the four molecules, and perturbation theory reached chemical accuracy with at most 123 configurations. Sampling from the exact ground state had the lower error at most sizes only on a coupled Morse model, where ordering by exact weight happens to track the energy contribution. On formic acid it had the lower zero-point energy error at none of 18 sizes and the lower error on the fundamentals at 2 of 18. The limitations of quantum-selected CI documented for electrons therefore carry over to the vibrational systems studied here. The weakness of the circuits is traced mainly to their two-layer, local structure rather than to the CCSD amplitudes, and noise simulated in Qiskit Aer produced additional configurations that contributed little to the energy.
+
+\section*{Data and Software Availability}
+
+The code, tutorials and figure sources are available at \url{https://github.com/DChristensen12/COBWEB}. The results reported here correspond to commit \texttt{dc8f372}. The \texttt{results/} directory is not tracked. Running \texttt{make compare-real} followed by \texttt{python src/noise\_sweep.py} rebuilds every result, and \texttt{make test} runs the test suite. Tutorial 7 in the repository computes most of the numbers reported in this article from those results. The remaining values, such as the CCSD and full UCJ energies for \Hsix{} and the analysis of the LiH run with the full FakeKingston noise model, were computed from the same saved results with functions in \texttt{src/}.
+
+\section*{Author Information}
+
+\paragraph*{Notes} The authors declare no competing financial interest.
+
+\section*{Acknowledgments}
+
+This work was carried out by the Quantum Computational Chemistry subgroup of Quantum Computing at Berkeley.
+
+\begin{thebibliography}{99}
+
+\bibitem{Huron1973}
+\doilink{10.1063/1.1679199}{Huron, B.; Malrieu, J. P.; Rancurel, P. Iterative perturbation calculations of ground and excited state energies from multiconfigurational zeroth-order wavefunctions. \textit{J. Chem. Phys.} \textbf{1973}, \textit{58}, 5745--5759.}
+
+\bibitem{Holmes2016}
+\doilink{10.1021/acs.jctc.6b00407}{Holmes, A. A.; Tubman, N. M.; Umrigar, C. J. Heat-Bath Configuration Interaction: An Efficient Selected Configuration Interaction Algorithm Inspired by Heat-Bath Sampling. \textit{J. Chem. Theory Comput.} \textbf{2016}, \textit{12}, 3674--3680.}
+
+\bibitem{Tubman2016}
+\doilink{10.1063/1.4955109}{Tubman, N. M.; Lee, J.; Takeshita, T. Y.; Head-Gordon, M.; Whaley, K. B. A deterministic alternative to the full configuration interaction quantum Monte Carlo method. \textit{J. Chem. Phys.} \textbf{2016}, \textit{145}, 044112.}
+
+\bibitem{Bowman1978}
+\doilink{10.1063/1.435782}{Bowman, J. M. Self-consistent field energies and wavefunctions for coupled oscillators. \textit{J. Chem. Phys.} \textbf{1978}, \textit{68}, 608--610.}
+
+\bibitem{Carter1998}
+\doilink{10.1007/s002140050379}{Carter, S.; Bowman, J. M.; Handy, N. C. Extensions and tests of ``multimode'': a code to obtain accurate vibration/rotation energies of many-mode molecules. \textit{Theor. Chem. Acc.} \textbf{1998}, \textit{100}, 191--198.}
+
+\bibitem{Christiansen2007}
+\doilink{10.1039/B618764A}{Christiansen, O. Vibrational structure theory: new vibrational wave function methods for calculation of anharmonic vibrational energies and vibrational contributions to molecular properties. \textit{Phys. Chem. Chem. Phys.} \textbf{2007}, \textit{9}, 2942--2953.}
+
+\bibitem{Rauhut2007}
+\doilink{10.1063/1.2790016}{Rauhut, G. Configuration selection as a route towards efficient vibrational configuration interaction calculations. \textit{J. Chem. Phys.} \textbf{2007}, \textit{127}, 184109.}
+
+\bibitem{Scribano2008}
+\doilink{10.1016/j.cplett.2008.05.001}{Scribano, Y.; Benoit, D. M. Iterative active-space selection for vibrational configuration interaction calculations using a reduced-coupling VSCF basis. \textit{Chem. Phys. Lett.} \textbf{2008}, \textit{458}, 384--387.}
+
+\bibitem{Garnier2016}
+\doilink{10.1063/1.4952414}{Garnier, R.; Odunlami, M.; Le Bris, V.; B\'egu\'e, D.; Baraille, I.; Coulaud, O. Adaptive vibrational configuration interaction (A-VCI): \textit{A posteriori} error estimation to efficiently compute anharmonic IR spectra. \textit{J. Chem. Phys.} \textbf{2016}, \textit{144}, 204123.}
+
+\bibitem{McArdle2020}
+\doilink{10.1103/RevModPhys.92.015003}{McArdle, S.; Endo, S.; Aspuru-Guzik, A.; Benjamin, S. C.; Yuan, X. Quantum computational chemistry. \textit{Rev. Mod. Phys.} \textbf{2020}, \textit{92}, 015003.}
+
+\bibitem{Bauer2020}
+\doilink{10.1021/acs.chemrev.9b00829}{Bauer, B.; Bravyi, S.; Motta, M.; Chan, G. K.-L. Quantum Algorithms for Quantum Chemistry and Quantum Materials Science. \textit{Chem. Rev.} \textbf{2020}, \textit{120}, 12685--12717.}
+
+\bibitem{Kanno2026}
+\doilink{10.1103/dmn4-snfx}{Kanno, K.; Kohda, M.; Imai, R.; Koh, S.; Mitarai, K.; Mizukami, W.; Nakagawa, Y. O. Quantum-selected configuration interaction: Classical diagonalization of Hamiltonians in subspaces selected by quantum computers. \textit{Phys. Rev. Res.} \textbf{2026}, \textit{8}, 023268.}
+
+\bibitem{RobledoMoreno2025}
+\doilink{10.1126/sciadv.adu9991}{Robledo-Moreno, J.; Motta, M.; Haas, H.; Javadi-Abhari, A.; Jurcevic, P.; Kirby, W.; Martiel, S.; Sharma, K.; Sharma, S.; Shirakawa, T.; et al. Chemistry beyond the scale of exact diagonalization on a quantum-centric supercomputer. \textit{Sci. Adv.} \textbf{2025}, \textit{11}, eadu9991.}
+
+\bibitem{Nakagawa2024}
+\doilink{10.1021/acs.jctc.4c00846}{Nakagawa, Y. O.; Kamoshita, M.; Mizukami, W.; Sudo, S.; Ohnishi, Y. ADAPT-QSCI: Adaptive Construction of an Input State for Quantum-Selected Configuration Interaction. \textit{J. Chem. Theory Comput.} \textbf{2024}, \textit{20}, 10817--10825.}
+
+\bibitem{Barison2025}
+\doilink{10.1088/2058-9565/adb781}{Barison, S.; Robledo Moreno, J.; Motta, M. Quantum-centric computation of molecular excited states with extended sample-based quantum diagonalization. \textit{Quantum Sci. Technol.} \textbf{2025}, \textit{10}, 025034.}
+
+\bibitem{Motta2023}
+\doilink{10.1039/D3SC02516K}{Motta, M.; Sung, K. J.; Whaley, K. B.; Head-Gordon, M.; Shee, J. Bridging physical intuition and hardware efficiency for correlated electronic states: the local unitary cluster Jastrow ansatz for electronic structure. \textit{Chem. Sci.} \textbf{2023}, \textit{14}, 11213--11227.}
+
+\bibitem{Matsuzawa2020}
+\doilink{10.1021/acs.jctc.9b00963}{Matsuzawa, Y.; Kurashige, Y. Jastrow-type Decomposition in Quantum Chemistry for Low-Depth Quantum Circuits. \textit{J. Chem. Theory Comput.} \textbf{2020}, \textit{16}, 944--952.}
+
+\bibitem{Purvis1982}
+\doilink{10.1063/1.443164}{Purvis, G. D., III; Bartlett, R. J. A full coupled-cluster singles and doubles model: The inclusion of disconnected triples. \textit{J. Chem. Phys.} \textbf{1982}, \textit{76}, 1910--1918.}
+
+\bibitem{Reinholdt2025}
+\doilink{10.1021/acs.jctc.5c00375}{Reinholdt, P.; Ziems, K. M.; Kjellgren, E. R.; Coriani, S.; Sauer, S. P. A.; Kongsted, J. Critical Limitations in Quantum-Selected Configuration Interaction Methods. \textit{J. Chem. Theory Comput.} \textbf{2025}, \textit{21}, 6811--6822.}
+
+\bibitem{VaqueroSabater2026}
+Vaquero-Sabater, N.; Carreras, A.; Broers, L.; Shirakawa, T.; Yunoki, S.; Casanova, D. Noise and Configuration Recovery Impact on Quantum Selected Configuration Interaction. \textit{arXiv} \textbf{2026}, 2605.23697. \url{https://arxiv.org/abs/2605.23697} (accessed Dec 7, 2026).
+
+\bibitem{Lee2023}
+\doilink{10.1038/s41467-023-37587-6}{Lee, S.; Lee, J.; Zhai, H.; Tong, Y.; Dalzell, A. M.; Kumar, A.; Helms, P.; Gray, J.; Cui, Z.-H.; Liu, W.; et al. Evaluating the evidence for exponential quantum advantage in ground-state quantum chemistry. \textit{Nat. Commun.} \textbf{2023}, \textit{14}, 1952.}
+
+\bibitem{McArdle2019}
+\doilink{10.1039/C9SC01313J}{McArdle, S.; Mayorov, A.; Shan, X.; Benjamin, S.; Yuan, X. Digital quantum simulation of molecular vibrations. \textit{Chem. Sci.} \textbf{2019}, \textit{10}, 5725--5735.}
+
+\bibitem{Sawaya2020}
+\doilink{10.1038/s41534-020-0278-0}{Sawaya, N. P. D.; Menke, T.; Kyaw, T. H.; Johri, S.; Aspuru-Guzik, A.; Guerreschi, G. G. Resource-efficient digital quantum simulation of $d$-level systems for photonic, vibrational, and spin-$s$ Hamiltonians. \textit{npj Quantum Inf.} \textbf{2020}, \textit{6}, 49.}
+
+\bibitem{Ollitrault2020}
+\doilink{10.1039/D0SC01908A}{Ollitrault, P. J.; Baiardi, A.; Reiher, M.; Tavernelli, I. Hardware efficient quantum algorithms for vibrational structure calculations. \textit{Chem. Sci.} \textbf{2020}, \textit{11}, 6842--6855.}
+
+\bibitem{Ligorio2026}
+\doilink{10.1021/acs.jctc.6c01564}{Ligorio, R. F.; Barroca, M. A.; Duriez, A.; Steiner, M. B. ViBra: Configuration Interaction for Anharmonic Vibrational Spectroscopy and Quantum-Sampled Configuration Spaces. \textit{J. Chem. Theory Comput.} \textbf{2026}, \textit{22}, 11498--11518.}
+
+\bibitem{Mostame2026}
+Mostame, S.; Gujarati, T. P.; Baiardi, A.; Mitra, A.; Trenev, D.; Raman, S. Sample-based quantum simulation of vibrational structure of polyyne chains. \textit{arXiv} \textbf{2026}, 2610.09616. \url{https://arxiv.org/abs/2610.09616} (accessed Dec 7, 2026).
+
+\bibitem{Nejad2021}
+\doilink{10.1063/5.0039237}{Nejad, A.; Sibert, E. L., III. The Raman jet spectrum of \textit{trans}-formic acid and its deuterated isotopologs: Combining theory and experiment to extend the vibrational database. \textit{J. Chem. Phys.} \textbf{2021}, \textit{154}, 064301.}
+
+\bibitem{Sun2020}
+\doilink{10.1063/5.0006074}{Sun, Q.; Zhang, X.; Banerjee, S.; Bao, P.; Barbry, M.; Blunt, N. S.; Bogdanov, N. A.; Booth, G. H.; Chen, J.; Cui, Z.-H.; et al. Recent developments in the PySCF program package. \textit{J. Chem. Phys.} \textbf{2020}, \textit{153}, 024109.}
+
+\bibitem{Hehre1969}
+\doilink{10.1063/1.1672392}{Hehre, W. J.; Stewart, R. F.; Pople, J. A. Self-Consistent Molecular-Orbital Methods. I. Use of Gaussian Expansions of Slater-Type Atomic Orbitals. \textit{J. Chem. Phys.} \textbf{1969}, \textit{51}, 2657--2664.}
+
+\bibitem{Ditchfield1971}
+\doilink{10.1063/1.1674902}{Ditchfield, R.; Hehre, W. J.; Pople, J. A. Self-Consistent Molecular-Orbital Methods. IX. An Extended Gaussian-Type Basis for Molecular-Orbital Studies of Organic Molecules. \textit{J. Chem. Phys.} \textbf{1971}, \textit{54}, 724--728.}
+
+\bibitem{Hehre1972}
+\doilink{10.1063/1.1677527}{Hehre, W. J.; Ditchfield, R.; Pople, J. A. Self-Consistent Molecular Orbital Methods. XII. Further Extensions of Gaussian-Type Basis Sets for Use in Molecular Orbital Studies of Organic Molecules. \textit{J. Chem. Phys.} \textbf{1972}, \textit{56}, 2257--2261.}
+
+\bibitem{Becke1993}
+\doilink{10.1063/1.464913}{Becke, A. D. Density-functional thermochemistry. III. The role of exact exchange. \textit{J. Chem. Phys.} \textbf{1993}, \textit{98}, 5648--5652.}
+
+\bibitem{Lee1988}
+\doilink{10.1103/PhysRevB.37.785}{Lee, C.; Yang, W.; Parr, R. G. Development of the Colle-Salvetti correlation-energy formula into a functional of the electron density. \textit{Phys. Rev. B} \textbf{1988}, \textit{37}, 785--789.}
+
+\bibitem{Stephens1994}
+\doilink{10.1021/j100096a001}{Stephens, P. J.; Devlin, F. J.; Chabalowski, C. F.; Frisch, M. J. Ab Initio Calculation of Vibrational Absorption and Circular Dichroism Spectra Using Density Functional Force Fields. \textit{J. Phys. Chem.} \textbf{1994}, \textit{98}, 11623--11627.}
+
+\bibitem{Hariharan1973}
+\doilink{10.1007/BF00533485}{Hariharan, P. C.; Pople, J. A. The influence of polarization functions on molecular orbital hydrogenation energies. \textit{Theor. Chim. Acta} \textbf{1973}, \textit{28}, 213--222.}
+
+\bibitem{Clark1983}
+\doilink{10.1002/jcc.540040303}{Clark, T.; Chandrasekhar, J.; Spitznagel, G. W.; Schleyer, P. v. R. Efficient diffuse function-augmented basis sets for anion calculations. III. The 3-21+G basis set for first-row elements, Li--F. \textit{J. Comput. Chem.} \textbf{1983}, \textit{4}, 294--301.}
+
+\bibitem{Wang2016}
+\doilink{10.1063/1.4952956}{Wang, L.-P.; Song, C. Geometry optimization made simple with translation and rotation coordinates. \textit{J. Chem. Phys.} \textbf{2016}, \textit{144}, 214108.}
+
+\bibitem{Barone2005}
+\doilink{10.1063/1.1824881}{Barone, V. Anharmonic vibrational properties by a fully automated second-order perturbative approach. \textit{J. Chem. Phys.} \textbf{2005}, \textit{122}, 014108.}
+
+\bibitem{Shimanouchi1972}
+Shimanouchi, T. \textit{Tables of Molecular Vibrational Frequencies, Consolidated Volume I}; NSRDS-NBS 39; National Bureau of Standards: Washington, DC, 1972. \url{https://nvlpubs.nist.gov/nistpubs/Legacy/NSRDS/nbsnsrds39.pdf} (accessed Dec 7, 2026).
+
+\bibitem{NISTWebBook}
+\doilink{10.18434/T4D303}{Linstrom, P. J.; Mallard, W. G., Eds. \textit{NIST Chemistry WebBook}, NIST Standard Reference Database Number 69; National Institute of Standards and Technology: Gaithersburg, MD.} (accessed Dec 7, 2026).
+
+\bibitem{Hubbard1963}
+\doilink{10.1098/rspa.1963.0204}{Hubbard, J. Electron correlations in narrow energy bands. \textit{Proc. R. Soc. London, Ser. A} \textbf{1963}, \textit{276}, 238--257.}
+
+\bibitem{Morse1929}
+\doilink{10.1103/PhysRev.34.57}{Morse, P. M. Diatomic Molecules According to the Wave Mechanics. II. Vibrational Levels. \textit{Phys. Rev.} \textbf{1929}, \textit{34}, 57--64.}
+
+\bibitem{Colbert1992}
+\doilink{10.1063/1.462100}{Colbert, D. T.; Miller, W. H. A novel discrete variable representation for quantum mechanical reactive scattering via the $S$-matrix Kohn method. \textit{J. Chem. Phys.} \textbf{1992}, \textit{96}, 1982--1991.}
+
+\bibitem{Epstein1926}
+\doilink{10.1103/PhysRev.28.695}{Epstein, P. S. The Stark Effect from the Point of View of Schroedinger's Quantum Theory. \textit{Phys. Rev.} \textbf{1926}, \textit{28}, 695--710.}
+
+\bibitem{Nesbet1955}
+\doilink{10.1098/rspa.1955.0134}{Nesbet, R. K. Configuration interaction in orbital theories. \textit{Proc. R. Soc. London, Ser. A} \textbf{1955}, \textit{230}, 312--321.}
+
+\bibitem{ffsim}
+ffsim: Faster simulation of fermionic quantum circuits, version 0.0.85. \url{https://github.com/Qiskit/ffsim} (accessed Dec 7, 2026).
+
+\bibitem{Jordan1928}
+\doilink{10.1007/BF01331938}{Jordan, P.; Wigner, E. \"Uber das Paulische \"Aquivalenzverbot. \textit{Z. Phys.} \textbf{1928}, \textit{47}, 631--651.}
+
+\bibitem{Chamberland2020}
+\doilink{10.1103/PhysRevX.10.011022}{Chamberland, C.; Zhu, G.; Yoder, T. J.; Hertzberg, J. B.; Cross, A. W. Topological and Subsystem Codes on Low-Degree Graphs with Flag Qubits. \textit{Phys. Rev. X} \textbf{2020}, \textit{10}, 011022.}
+
+\bibitem{QiskitAer}
+Qiskit Aer: A high performance simulator for quantum circuits that includes noise models, version 0.18.2. \url{https://github.com/Qiskit/qiskit-aer} (accessed Dec 7, 2026).
+
+\bibitem{JavadiAbhari2024}
+Javadi-Abhari, A.; Treinish, M.; Krsulich, K.; Wood, C. J.; Lishman, J.; Gacon, J.; Martiel, S.; Nation, P. D.; Bishop, L. S.; Cross, A. W.; et al. Quantum computing with Qiskit. \textit{arXiv} \textbf{2024}, 2405.08810. \url{https://arxiv.org/abs/2405.08810} (accessed Dec 7, 2026).
+
+\bibitem{Harris2020}
+\doilink{10.1038/s41586-020-2649-2}{Harris, C. R.; Millman, K. J.; van der Walt, S. J.; Gommers, R.; Virtanen, P.; Cournapeau, D.; Wieser, E.; Taylor, J.; Berg, S.; Smith, N. J.; et al. Array programming with NumPy. \textit{Nature} \textbf{2020}, \textit{585}, 357--362.}
+
+\bibitem{Virtanen2020}
+\doilink{10.1038/s41592-019-0686-2}{Virtanen, P.; Gommers, R.; Oliphant, T. E.; Haberland, M.; Reddy, T.; Cournapeau, D.; Burovski, E.; Peterson, P.; Weckesser, W.; Bright, J.; et al. SciPy 1.0: fundamental algorithms for scientific computing in Python. \textit{Nat. Methods} \textbf{2020}, \textit{17}, 261--272.}
+
+\bibitem{Hunter2007}
+\doilink{10.1109/MCSE.2007.55}{Hunter, J. D. Matplotlib: A 2D Graphics Environment. \textit{Comput. Sci. Eng.} \textbf{2007}, \textit{9}, 90--95.}
+
+\end{thebibliography}
+
+\end{document}

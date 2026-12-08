@@ -84,7 +84,7 @@ def main(
             f"{molecule}: {2 * norb} qubits, {isa.num_nonlocal_gates()} two-qubit gates"
         )
 
-        # Whether a rare but important configuration turns up is partly luck, so
+        # Whether a rare but important configuration appears depends on the seed, so
         # every noise level gets several runs with different seeds
         usable, n_found, e_found, errors = [], [], [], []
         for scale in scales:

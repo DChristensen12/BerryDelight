@@ -49,6 +49,9 @@ def morse_mode(D: float, a: float, mass: float, x: np.ndarray, n_levels: int):
 
     V = D * (1 - np.exp(-a * x)) ** 2
     E, psi = eigh(dvr_kinetic(len(x), x[1] - x[0], mass) + np.diag(V))
+    # eigh returns each level with either sign depending on the thread count, so
+    # we make the largest entry positive and the coupling signs come out the same
+    psi = psi * np.sign(psi[np.argmax(np.abs(psi), 0), np.arange(psi.shape[1])])
     S = psi[:, :n_levels].T @ np.diag(x**2) @ psi[:, :n_levels]
     return E[:n_levels], S
 

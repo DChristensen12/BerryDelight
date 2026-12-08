@@ -138,7 +138,8 @@ def test_discovery_curve_matches_brute_force():
 def test_reference_config_breaks_ties_physically():
 
     # At large U every singly filled chain ties on the diagonal. The alternating
-    # (Neel) arrangement has the most antiparallel neighbours, so it should win
+    # (Neel) arrangement has the most antiparallel neighbours, so it should have
+    # the lowest second-order energy
     H, labels = hubbard_chain(6, 3, 3, U=8.0)
     up, down = labels[reference_config(H)]
     assert {f"{up:06b}", f"{down:06b}"} == {"010101", "101010"}
@@ -185,22 +186,18 @@ def test_subspace_fundamentals(small_vci):
 
 
 def test_epstein_nesbet_targets_full_space(small_vci):
-    H, labels, C, fundamental = small_vci
 
-    fund_rows = fundamental_rows(labels)  # single-mode rows
+    H, labels, _, _ = small_vci
+    rows = fundamental_rows(labels)
+    keep = epstein_nesbet_targets(H, rows, len(H))
+    assert np.array_equal(keep[: len(rows)], rows)  # seeds stay at the front
+    assert sorted(keep.tolist()) == list(range(len(H)))
 
-    keeps = epstein_nesbet_targets(H, fund_rows, len(H))  # pertubation result
-
-    assert np.allclose(keeps[:len(fund_rows)], fund_rows)  # seeds are in front
-
-    assert len(keeps) == len(H)  # all rows are returned
-    for i in range(len(H)):
-      assert i in keeps
-    
-    # returned fundamentals are the same
-    full_fundamentals = subspace_fundamentals(H, np.arange(len(H)), fund_rows)
-    nesbet_fundamentals = subspace_fundamentals(H, keeps, fund_rows)
-    assert np.allclose(full_fundamentals, nesbet_fundamentals)
+    # Grown to the full space, it gives the full matrix's fundamentals
+    assert np.allclose(
+        subspace_fundamentals(H, keep, rows),
+        subspace_fundamentals(H, np.arange(len(H)), rows),
+    )
 
 
 def test_sample_targets_order(small_vci):
